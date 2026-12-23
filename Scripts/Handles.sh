@@ -55,3 +55,7 @@ if grep -q '^define Package/weechat-minimal$' "$FEEDS_PATH/packages/net/weechat/
 		's/ +weechat / +!PACKAGE_weechat-full:weechat-minimal +PACKAGE_weechat-full:weechat-full /g' \
 		"$FEEDS_PATH/luci/applications/luci-app-weechat/Makefile"
 fi
+
+# 修复 OpenClash Makefile 中 $$CORE_ARCH 在 eval 阶段被提前展开为 ORE_ARCH 的问题
+FIX "openclash-core-arch" "$PACKAGE_PATH/luci-app-openclash/Makefile" sed -i \
+	's/\$\$CORE_ARCH/linux-arm64/g' "$PACKAGE_PATH/luci-app-openclash/Makefile"
