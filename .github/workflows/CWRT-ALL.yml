@@ -34,7 +34,7 @@ jobs:
     uses: ./.github/workflows/WRT-CORE.yml
     with:
       WRT_CONFIG: ${{matrix.CONFIG}}
-      WRT_THEME: argon
+      WRT_THEME: 7dollar
       WRT_NAME: SK-Route
       WRT_SSID: SK-WIFI
       WRT_WORD: 12345678
